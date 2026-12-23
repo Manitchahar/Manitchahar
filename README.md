@@ -1,37 +1,22 @@
-# Manit Kumar
+I’m an applied AI engineer at Capgemini, where I test enterprise agents before release. In my own labs I benchmark vLLM on NVIDIA T4 and L4 GPUs.
 
-**LLM engineer** working on inference performance, agent safety, and agentic tooling.
+### Merged
 
-I benchmark LLM serving on real (free-tier) GPUs and report measured numbers, fine-tune small guard models for agent safety, and build agents and operators that run in production-like setups. I also work on ServiceNow/ITSM automation and incident intelligence.
+- **[llama.cpp](https://github.com/ggml-org/llama.cpp/pull/35261)**: `llama-gguf-hash` crashed when a model file was missing or malformed. It now prints an error and exits with a failure code.
+- **[Google ADK](https://github.com/google/adk-python/commit/c4b62febbf6b11fb3b460a463e59761e950f983d)**: the logging plugin cut long prompts and tool results short. Both limits are now configurable, released in v2.17.0.
+- **[GLM-OCR](https://github.com/zai-org/GLM-OCR/pull/104)**: layout mode crashed when its label mapping was missing. It now starts without that mapping. I added regression tests.
 
-## Featured
+### Measured
 
-| Project | What it shows |
-| --- | --- |
-| [inference-engineering](https://github.com/Manitchahar/inference-engineering) | vLLM labs on a free T4 with measured results: **7.5× prefill speedup** from prefix caching, **31× shorter ITL freeze** with chunked prefill, throughput knee/cliff analysis, AWQ vs fp16, KV-cache capacity and preemption. |
-| [RocketGuard-1B](https://github.com/Manitchahar/RocketGuard-1b) | MiniCPM5-1B fine-tuned (Unsloth, ~48.7k examples) to make guardrail decisions for agents: allow / block / rewrite / ask. Weights on [Hugging Face](https://huggingface.co/Manitchahar/RocketGuard-1b). |
-| [gemini-claw](https://github.com/Manitchahar/gemini-claw) | Telegram-native Gemini CLI operator: private allowlisted chats, background task workers, session continuity, stream-JSON parsing, and safety controls. Tested with Vitest + CI. |
-| [ADK-Agents](https://github.com/Manitchahar/ADK-Agents) | Google ADK multi-agent prototype with background workers, MCP tools, memory hooks, and eval scaffolding. |
-| [GLM-OCR contribution](https://github.com/zai-org/GLM-OCR/pull/104) | Merged fix to a 6k+ star OCR project: layout config `id2label` support, safer missing-mapping behavior, and unit tests. |
-| [bloom](https://github.com/Manitchahar/bloom) | AI content-marketing SaaS: multi-format text generation, image generation, and content improvement. Built in 48 hours. [Live demo](https://bloom-three-teal.vercel.app). |
-| [poco-5g-toggle](https://github.com/Manitchahar/poco-5g-toggle) | Android Quick Settings tile + widget (Kotlin, Shizuku) that toggles 5G for the active SIM on Poco/HyperOS. |
+One run per setting. Notebooks, raw output and limits are in [inference-engineering](https://github.com/Manitchahar/inference-engineering).
 
-**Archive:** [llm-experiments](https://github.com/Manitchahar/llm-experiments) collects my early RAG, agent, and chatbot prototypes (11 projects, history preserved). [portfolio](https://github.com/Manitchahar/portfolio) has three iterations of my portfolio site.
+- **Prompt order.** Moving the timestamp and ticket ID below 50 shared rules raised vLLM's prefix cache hit rate from 0 to 96.3%. With concurrency capped at 8, throughput went from 1.18 to 3.02 requests per second (Qwen2.5-7B in FP8, L4). [Lab 07](https://github.com/Manitchahar/inference-engineering/tree/main/07-prompt-order)
+- **Load.** The same model and GPU wrote 29 tokens per second for one request at a time, and 668 with about 38 in flight. Mean inter-token latency grew from 34 to 56 ms. [Lab 08](https://github.com/Manitchahar/inference-engineering/tree/main/08-l4-load-sweep)
+- **KV cache.** For Qwen3-4B-AWQ on 60% of a T4, I predicted 45,000 tokens of cache and got 34,656. I had left out CUDA graphs and what the process itself needs. [Lab 06](https://github.com/Manitchahar/inference-engineering/tree/main/06-kv-cache-behavior)
 
-## Stack
+### Built
 
-- **Inference & models:** vLLM, AWQ quantization, prefix caching, chunked prefill, Unsloth fine-tuning, Hugging Face
-- **Agents & LLM apps:** Google ADK, MCP, LangChain/LangGraph, CrewAI, RAG, embeddings, ChromaDB, FAISS, pgvector
-- **Languages:** Python, TypeScript, Kotlin, SQL
-- **Backend & infra:** FastAPI, Node.js, Docker, PostgreSQL, Vitest, GitHub Actions
-- **Cloud & platforms:** Azure OpenAI / AI Foundry, Google Vertex AI, AWS, ServiceNow
+- **[AutoEval](https://github.com/Manitchahar/autoeval)** turns agent traces into regression tests, so a change that fixes two cases and breaks one gets blocked.
+- **[Relay](https://github.com/Manitchahar/relay)** is one terminal chat shared by Codex, Claude and Copilot.
 
-## Now
-
-- Adding more labs to inference-engineering
-- Publishing held-out eval results for RocketGuard-1B
-- Small, useful fixes to open-source AI tooling
-
-## Contact
-
-[LinkedIn](https://www.linkedin.com/in/manit-kumar-ai/) · [Email](mailto:chaharmanit@gmail.com) · [Hugging Face](https://huggingface.co/Manitchahar)
+[Site](https://manitchahar.github.io/) · [Résumé](https://manitchahar.github.io/resume/) · [LinkedIn](https://www.linkedin.com/in/manit-kumar-ai/) · [Email](mailto:chaharmanit@gmail.com)
