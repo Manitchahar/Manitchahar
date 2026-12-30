@@ -1,5 +1,7 @@
 I’m an applied AI engineer at Capgemini, where I test enterprise agents before release. In my own labs I benchmark vLLM on NVIDIA T4 and L4 GPUs.
 
+[![MiniCPM Active Community Contributor 2026](minicpm-badge.svg)](minicpm-certificate.png)
+
 ### Merged
 
 - **[llama.cpp](https://github.com/ggml-org/llama.cpp/pull/35261)**: `llama-gguf-hash` crashed when a model file was missing or malformed. It now prints an error and exits with a failure code.
